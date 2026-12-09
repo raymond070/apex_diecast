@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Diecast | Premium Collectible Scale Models India</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani for automotive flair -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#09090b',
+                            900: '#121215',
+                            800: '#1c1c21',
+                            700: '#27272e',
+                        },
+                        racing: {
+                            red: '#ef4444',
+                            crimson: '#dc2626',
+                            amber: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Carbon Fiber Subtle Texture & Scrollbar */
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121215;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); }
+            50% { box-shadow: 0 0 28px rgba(239, 68, 68, 0.6); }
+        }
+        .glow-btn:hover {
+            animation: pulseGlow 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-racing-red selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-carbon-900 via-racing-crimson/20 to-carbon-900 border-b border-white/10 text-xs py-2 px-4 text-center text-zinc-300">
+        <span>🏁 Free Insured Express Shipping across India on orders above ₹4,999 | Use code <strong class="text-racing-amber font-mono bg-white/5 px-1.5 py-0.5 rounded">COLLECTOR10</strong> for 10% OFF</span>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-carbon-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-racing-red to-racing-crimson flex items-center justify-center shadow-lg shadow-racing-red/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="gauge" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-wider text-white uppercase block leading-none">APEX<span class="text-racing-red">DIECAST</span></span>
+                        <span class="text-[10px] tracking-[0.2em] text-zinc-400 uppercase block mt-0.5">Scale Collectors India</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="searchInputDesktop" 
+                            placeholder="Search Porsche, GT-R, AUTOart, 1:18..." 
+                            oninput="handleSearch(this.value)"
+                            class="w-full bg-carbon-800/80 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-racing-red focus:ring-1 focus:ring-racing-red transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right Actions: Wishlist & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button 
+                        onclick="toggleWishlistFilter()" 
+                        id="wishlistNavBtn"
+                        title="View Saved Wishlist"
+                        class="relative p-2.5 sm:p-3 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-zinc-300 hover:text-white transition-colors flex items-center gap-2"
+                    >
+                        <i data-lucide="heart" class="w-5 h-5" id="wishlistNavIcon"></i>
+                        <span class="hidden sm:inline text-xs font-medium">Wishlist</span>
+                        <span id="wishlistBadge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-racing-amber text-carbon-950 font-bold text-[11px] flex items-center justify-center">0</span>
+                    </button>
+
+                    <button 
+                        onclick="toggleCartDrawer(true)" 
+                        class="relative p-2.5 sm:px-4 sm:py-3 rounded-xl bg-racing-red hover:bg-racing-crimson text-white font-semibold text-sm transition-all flex items-center gap-2 shadow-lg shadow-racing-red/20"
+                    >
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="hidden sm:inline">Garage</span>
+                        <span id="cartBadge" class="bg-carbon-950 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="searchInputMobile" 
+                        placeholder="Search models, brands, scales..." 
+                        oninput="handleSearch(this.value)"
+                        class="w-full bg-carbon-800 border border-white/10 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-racing-red"
+                    >
+                </div>
+            </div>
+
+            <!-- Category & Scale Filter Pills Bar -->
+            <div class="flex items-center justify-between py-2.5 border-t border-white/5 overflow-x-auto no-scrollbar gap-4">
+                <div class="flex items-center gap-2" id="categoryPills">
+                    <button onclick="setScaleFilter('All')" data-scale="All" class="scale-pill active px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-white text-carbon-950">
+                        All
+                    </button>
+                    <button onclick="setScaleFilter('1:18')" data-scale="1:18" class="scale-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-carbon-800 text-zinc-300 hover:bg-carbon-700 border border-white/5">
+                        1:18
+                    </button>
+                    <button onclick="setScaleFilter('1:64')" data-scale="1:64" class="scale-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-carbon-800 text-zinc-300 hover:bg-carbon-700 border border-white/5">
+                        1:64
+                    </button>
+                    <button onclick="setScaleFilter('JDM')" data-scale="JDM" class="scale-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-carbon-800 text-zinc-300 hover:bg-carbon-700 border border-white/5">
+                        JDM
+                    </button>
+                    <button onclick="setScaleFilter('Formula & Classic')" data-scale="Formula & Classic" class="scale-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-racing-amber/10 text-racing-amber hover:bg-racing-amber/20 border border-racing-amber/30 flex items-center gap-1">
+                        <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Formula & Classic
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-carbon-950 via-carbon-900 to-carbon-950">
+            <!-- Decorative Glow -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-racing-red/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-racing-amber/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    
+                    <!-- Hero Left Copy -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-racing-red/10 border border-racing-red/30 text-racing-red text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-racing-red animate-ping"></span>
+                            2026 Collector Drop Live
+                        </div>
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.08]">
+                            Precision Engineered <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-racing-red via-red-400 to-racing-amber">Miniature Icons.</span>
+                        </h1>
+                        <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Curated museum-grade 1:18, 1:24 & 1:64 diecast scale models from AUTOart, Mini GT, Bburago & Hot Wheels Premium. Authentic paint finishes, opening aero parts, and collector display cases delivered across India.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#catalog" class="glow-btn px-6 py-3.5 rounded-xl bg-racing-red hover:bg-racing-crimson text-white font-semibold text-sm transition-all flex items-center gap-2">
+                                <span>Shop Collection</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="setScaleFilter('Limited Edition'); document.getElementById('catalog').scrollIntoView({behavior:'smooth'});" class="px-6 py-3.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-zinc-200 font-semibold text-sm transition-all flex items-center gap-2">
+                                <i data-lucide="crown" class="w-4 h-4 text-racing-amber"></i>
+                                <span>Limited Drops</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust Metrics -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <div class="font-display font-bold text-xl sm:text-2xl text-white">100%</div>
+                                <div class="text-xs text-zinc-400">Licensed Replicas</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xl sm:text-2xl text-white">15,000+</div>
+                                <div class="text-xs text-zinc-400">Indian Collectors</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xl sm:text-2xl text-white">48 Hr</div>
+                                <div class="text-xs text-zinc-400">Foam-Packed Dispatch</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Featured Spotlight Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-2xl bg-gradient-to-b from-carbon-800 to-carbon-900 border border-white/10 p-6 shadow-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md bg-racing-amber/15 text-racing-amber text-xs font-bold uppercase tracking-wider">Flagship Highlight</span>
+                                <span class="text-xs font-mono text-zinc-400">SCALE 1:18 • AUTOart</span>
+                            </div>
+                            
+                            <!-- Custom Stylized SVG Showcase Illustration -->
+                            <div class="relative h-52 sm:h-60 rounded-xl bg-gradient-to-tr from-carbon-950 via-zinc-900 to-racing-red/20 border border-white/5 flex items-center justify-center overflow-hidden mb-5 group">
+                                <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 10px, #1f1f23 10px, #1f1f23 20px);"></div>
+                                <!-- Sleek Sports Car Silhouette SVG -->
+                                <svg viewBox="0 0 400 160" class="w-4/5 h-auto drop-shadow-[0_15px_20px_rgba(239,68,68,0.4)] group-hover:scale-105 transition-transform duration-500">
+                                    <defs>
+                                        <linearGradient id="heroCarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#ef4444"/>
+                                            <stop offset="50%" stop-color="#dc2626"/>
+                                            <stop offset="100%" stop-color="#991b1b"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Rear Wing -->
+                                    <path d="M45 68 L62 68 L68 85 L52 85 Z" fill="#18181b"/>
+                                    <rect x="35" y="62" width="38" height="6" rx="2" fill="#ef4444"/>
+                                    <!-- Car Body -->
+                                    <path d="M40 108 Q42 86 70 84 L128 54 Q175 44 235 56 L310 82 Q358 86 368 104 L368 118 L325 120 A32 32 0 0 0 265 120 L135 120 A32 32 0 0 0 75 120 L38 116 Z" fill="url(#heroCarGrad)"/>
+                                    <!-- Cabin Glass -->
+                                    <path d="M135 58 Q175 49 225 59 L275 80 L125 80 Z" fill="#09090b" opacity="0.85"/>
+                                    <!-- Side Vent -->
+                                    <path d="M175 88 L215 88 L205 106 L168 106 Z" fill="#09090b" opacity="0.6"/>
+                                    <!-- Headlight -->
+                                    <path d="M332 90 L358 95 L345 101 Z" fill="#fef08a"/>
+                                    <!-- Wheels -->
+                                    <circle cx="105" cy="118" r="24" fill="#121215" stroke="#3f3f46" stroke-width="4"/>
+                                    <circle cx="105" cy="118" r="12" fill="#27272a" stroke="#ef4444" stroke-width="2"/>
+                                    <circle cx="295" cy="118" r="24" fill="#121215" stroke="#3f3f46" stroke-width="4"/>
+                                    <circle cx="295" cy="118" r="12" fill="#27272a" stroke="#ef4444" stroke-width="2"/>
+                                    <!-- Ground Shadow -->
+                                    <ellipse cx="200" cy="144" rx="165" ry="6" fill="#000" opacity="0.7"/>
+                                </svg>
+                                <span class="absolute bottom-3 right-3 text-[11px] font-mono text-zinc-400 bg-black/60 px-2 py-0.5 rounded">Weissach Package</span>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-xl text-white">Porsche 911 GT3 RS (992)</h3>
+                                    <p class="text-xs text-zinc-400">Composite Diecast • Opening Doors & Hood</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-display font-bold text-xl text-racing-amber">₹18,499</div>
+                                    <button onclick="openQuickView(1)" class="text-xs text-racing-red hover:underline font-medium">Inspect Specs →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Toolbar: Active Filter Info & Sort -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide flex items-center gap-2">
+                        <span id="catalogTitle">Showroom Inventory</span>
+                        <span id="resultCount" class="text-sm font-sans font-normal text-zinc-400 bg-carbon-800 px-2.5 py-0.5 rounded-full">10 models</span>
+                    </h2>
+                    <p id="activeFilterSubtitle" class="text-xs text-zinc-400 mt-1">Showing all scales and manufacturers</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <label for="sortSelect" class="text-xs text-zinc-400 whitespace-nowrap">Sort by:</label>
+                    <select 
+                        id="sortSelect" 
+                        onchange="handleSort(this.value)"
+                        class="bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-racing-red cursor-pointer"
+                    >
+                        <option value="featured">Featured Drops</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="scale">Scale Size (1:18 First)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Cards injected via JavaScript -->
+            </div>
+
+            <!-- Empty State (when search/filter yields 0 results) -->
+            <div id="emptyState" class="hidden text-center py-20 bg-carbon-900/50 rounded-2xl border border-white/5">
+                <div class="w-16 h-16 rounded-full bg-carbon-800 flex items-center justify-center mx-auto mb-4 text-zinc-500">
+                    <i data-lucide="car-front" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-1">No Diecast Models Found</h3>
+                <p class="text-sm text-zinc-400 mb-5">Try clearing your search term or switching scale filters.</p>
+                <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-racing-red hover:bg-racing-crimson text-white text-sm font-semibold transition-colors">
+                    Reset All Filters
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Collector Guarantee & Footer -->
+    <footer class="bg-carbon-900 border-t border-white/10 mt-16">
+        <!-- Guarantee Badges -->
+        <div class="border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-xl bg-racing-red/10 text-racing-red shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm text-white">100% Authentic Models</h4>
+                        <p class="text-xs text-zinc-400 mt-0.5">Direct imports from AUTOart, Mini GT, Maisto & Bburago.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-xl bg-racing-amber/10 text-racing-amber shrink-0">
+                        <i data-lucide="package-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm text-white">Mint Box Guarantee</h4>
+                        <p class="text-xs text-zinc-400 mt-0.5">Double-walled corrugated boxes + bubble armor protection.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm text-white">Pan-India Insured Shipping</h4>
+                        <p class="text-xs text-zinc-400 mt-0.5">Trackable air courier via Bluedart & Delhivery Express.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-xl bg-sky-500/10 text-sky-400 shrink-0">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-sm text-white">Collector Rewards</h4>
+                        <p class="text-xs text-zinc-400 mt-0.5">Early access to chase editions & limited numbered runs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Footer Info -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-base text-white">APEX<span class="text-racing-red">DIECAST</span></span>
+                <span>•</span>
+                <span>Flagship Showroom: SG Highway, Ahmedabad & Mumbai</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#catalog" onclick="setScaleFilter('1:18')" class="hover:text-white transition-colors">1:18 Scale</a>
+                <a href="#catalog" onclick="setScaleFilter('1:64')" class="hover:text-white transition-colors">1:64 Scale</a>
+                <a href="#catalog" onclick="setScaleFilter('Limited Edition')" class="hover:text-white transition-colors">Limited Drops</a>
+            </div>
+            <div>
+                © 2026 Apex Diecast India. Built for Collectors.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS & DRAWERS ================= -->
+
+    <!-- Quick View Product Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl bg-carbon-900 border border-white/15 rounded-2xl shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 p-2 rounded-xl bg-carbon-800 hover:bg-racing-red text-zinc-300 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-carbon-900 border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-racing-red"></i>
+                <h2 class="font-display font-bold text-xl text-white uppercase tracking-wide">Your Collector Garage</h2>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-zinc-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Cart items injected here -->
+        </div>
+
+        <!-- Cart Summary & Checkout Footer -->
+        <div id="cartFooter" class="p-5 border-t border-white/10 bg-carbon-950/80 space-y-4">
+            <!-- Promo Code Box -->
+            <div>
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="promoInput" 
+                        placeholder="Promo code (try COLLECTOR10)" 
+                        class="flex-1 bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white uppercase placeholder-zinc-500 focus:outline-none focus:border-racing-amber"
+                    >
+                    <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-carbon-700 hover:bg-zinc-600 text-white text-xs font-semibold transition-colors">
+                        Apply
+                    </button>
+                </div>
+                <p id="promoFeedback" class="text-[11px] mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="space-y-1.5 text-xs text-zinc-400 border-t border-white/10 pt-3">
+                <div class="flex justify-between">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="text-zinc-200 font-medium">₹0</span>
+                </div>
+                <div id="discountRow" class="hidden justify-between text-emerald-400">
+                    <span>Promo Discount (10%)</span>
+                    <span id="cartDiscount">-₹0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>GST (18% Included)</span>
+                    <span id="cartGst" class="text-zinc-300">₹0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Insured Courier</span>
+                    <span id="cartShipping" class="text-zinc-200">₹199</span>
+                </div>
+                <div class="flex justify-between text-base font-display font-bold text-white pt-2 border-t border-white/10">
+                    <span>Total Payable</span>
+                    <span id="cartTotal" class="text-racing-amber">₹0</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-xl bg-racing-red hover:bg-racing-crimson text-white font-semibold text-sm transition-all shadow-lg shadow-racing-red/25 flex items-center justify-center gap-2">
+                <span>Proceed to Checkout</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout & Order Confirmation Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-lg bg-carbon-900 border border-white/15 rounded-2xl shadow-2xl overflow-hidden my-8">
+            <!-- Checkout Form View -->
+            <div id="checkoutFormView" class="p-6">
+                <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+                    <div>
+                        <h3 class="font-display font-bold text-2xl text-white uppercase">Express Checkout</h3>
+                        <p class="text-xs text-zinc-400">Complete your shipping details for insured dispatch</p>
+                    </div>
+                    <button onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-carbon-800 text-zinc-400 hover:text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-300 mb-1">Full Name *</label>
+                            <input type="text" id="custName" required placeholder="Aarav Sharma" class="w-full bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-red">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-300 mb-1">Phone Number *</label>
+                            <input type="tel" id="custPhone" required placeholder="+91 98765 43210" class="w-full bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-red">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-300 mb-1">Email for Tracking Updates *</label>
+                        <input type="email" id="custEmail" required placeholder="collector@example.in" class="w-full bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-red">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-300 mb-1">Delivery Address *</label>
+                        <textarea id="custAddress" required rows="2" placeholder="Flat/House No., Building, Street, Landmark" class="w-full bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-racing-red"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-300 mb-1">City & State *</label>
+                            <input type="text" id="custCity" required placeholder="Ahmedabad, Gujarat" class="w-full bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-red">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-300 mb-1">PIN Code *</label>
+                            <input type="text" id="custPin" required pattern="[0-9]{6}" placeholder="380015" class="w-full bg-carbon-800 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-red">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-300 mb-1.5">Payment Method</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="UPI" checked class="peer hidden">
+                                <div class="p-2.5 rounded-xl border border-white/10 bg-carbon-800 peer-checked:border-racing-red peer-checked:bg-racing-red/10 text-center text-xs font-semibold text-white">
+                                    UPI / QR
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="Card" class="peer hidden">
+                                <div class="p-2.5 rounded-xl border border-white/10 bg-carbon-800 peer-checked:border-racing-red peer-checked:bg-racing-red/10 text-center text-xs font-semibold text-white">
+                                    Credit/Debit
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="COD" class="peer hidden">
+                                <div class="p-2.5 rounded-xl border border-white/10 bg-carbon-800 peer-checked:border-racing-red peer-checked:bg-racing-red/10 text-center text-xs font-semibold text-white">
+                                    Cash on Delivery
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-zinc-400 block">Final Order Total</span>
+                            <span id="checkoutModalTotal" class="font-display font-bold text-xl text-racing-amber">₹0</span>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-racing-red hover:bg-racing-crimson text-white font-semibold text-sm transition-all shadow-lg shadow-racing-red/25">
+                            Confirm & Place Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Confirmation Screen -->
+            <div id="orderSuccessView" class="hidden p-8 text-center space-y-5">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">Order Confirmed</span>
+                    <h3 class="font-display font-bold text-3xl text-white mt-1">Thank You, Collector!</h3>
+                    <p class="text-sm text-zinc-400 mt-2">Your scale models are being queued for collector-grade foam packaging.</p>
+                </div>
+                <div class="bg-carbon-950 border border-white/10 rounded-xl p-4 text-left space-y-2 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-zinc-400">Order ID:</span>
+                        <span id="generatedOrderId" class="font-mono font-bold text-racing-amber">#APX-884920</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-zinc-400">Delivering To:</span>
+                        <span id="confirmCustomerName" class="text-white font-medium">Aarav Sharma</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-zinc-400">Estimated Dispatch:</span>
+                        <span class="text-emerald-400 font-medium">Within 24 Hours</span>
+                    </div>
+                </div>
+                <button onclick="finishOrderAndReset()" class="w-full py-3 rounded-xl bg-white text-carbon-950 font-bold text-sm hover:bg-zinc-200 transition-colors">
+                    Continue Exploring Showroom
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-carbon-800 border border-white/15 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <i data-lucide="check-circle" class="w-4 h-4 text-racing-red"></i>
+            <span id="toastMessage">Added to your garage!</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. PRODUCT INVENTORY DATA (10 Iconic Cars)
+        // ==========================================
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Porsche 911 GT3 RS (992)",
+                brand: "AUTOart",
+                scale: "1:18",
+                categories: ["1:18"],
+                limited: true,
+                price: 18499,
+                colorName: "Guards Red / Carbon",
+                accentHex: "#ef4444",
+                bodyStyle: "gt3",
+                material: "Composite Diecast & ABS",
+                openingParts: "Doors, Front Frunk, Engine Cover, Active DRS Wing",
+                dimensions: "25.4 cm × 10.8 cm × 7.2 cm",
+                stock: "In Stock (4 units left)",
+                description: "Track-focused 992 GT3 RS with Weissach carbon weave hood, swan-neck rear wing, and detailed flat-six engine bay."
+            },
+            {
+                id: 2,
+                name: "Nissan Skyline GT-R R34 V-Spec II",
+                brand: "Mini GT",
+                scale: "1:64",
+                categories: ["1:64", "JDM"],
+                limited: true,
+                price: 1699,
+                colorName: "Bayside Blue Metallic",
+                accentHex: "#3b82f6",
+                bodyStyle: "jdm",
+                material: "Full Diecast Metal Body & Chassis",
+                openingParts: "Sealed Collector Spec (Rubber Real-Rider Tires)",
+                dimensions: "7.2 cm × 2.9 cm × 2.1 cm",
+                stock: "In Stock",
+                description: "Legendary Godzilla R34 finished in iconic Bayside Blue with gold BBS LM wheels and authentic RB26DETT badging."
+            },
+            {
+                id: 3,
+                name: "1987 Ferrari F40 Competizione",
+                brand: "Bburago",
+                scale: "1:18",
+                categories: ["1:18", "Formula & Classic"],
+                limited: false,
+                price: 6499,
+                colorName: "Rosso Corsa",
+                accentHex: "#dc2626",
+                bodyStyle: "classic",
+                material: "Heavy Diecast Metal",
+                openingParts: "Pop-up Headlights, Scissor Doors, Rear Clamshell",
+                dimensions: "24.8 cm × 11.0 cm × 6.4 cm",
+                stock: "In Stock",
+                description: "Maranello's raw twin-turbo V8 classic featuring Kevlar-textured bucket seats and full rear clamshell engine access."
+            },
+            {
+                id: 4,
+                name: "Lamborghini Aventador SVJ",
+                brand: "Maisto",
+                scale: "1:24",
+                categories: ["1:24"],
+                limited: false,
+                price: 2499,
+                colorName: "Verde Mantis",
+                accentHex: "#22c55e",
+                bodyStyle: "supercar",
+                material: "Diecast Metal with Plastic Trim",
+                openingParts: "Scissor Doors & Rear Engine Hood",
+                dimensions: "19.8 cm × 8.8 cm × 4.9 cm",
+                stock: "In Stock",
+                description: "ALA 2.0 active aerodynamics package, bronze Nireo forged rims, and screaming naturally aspirated V12 replica."
+            },
+            {
+                id: 5,
+                name: "Toyota Supra MK4 (A80) Twin Turbo",
+                brand: "Hot Wheels Premium",
+                scale: "1:64",
+                categories: ["1:64", "JDM"],
+                limited: false,
+                price: 949,
+                colorName: "Renaissance Red",
+                accentHex: "#f43f5e",
+                bodyStyle: "jdm",
+                material: "Metal/Metal + Real Riders",
+                openingParts: "Removable Targa Roof Panel",
+                dimensions: "7.1 cm × 2.8 cm × 2.0 cm",
+                stock: "Low Stock (2 left)",
+                description: "90s JDM icon from the Car Culture series with authentic 2JZ-GTE front intercooler detail and Goodyear rubber tires."
+            },
+            {
+                id: 6,
+                name: "Oracle Red Bull RB19 Formula 1",
+                brand: "Spark / Bburago",
+                scale: "1:18",
+                categories: ["1:18", "Formula & Classic"],
+                limited: true,
+                price: 8999,
+                colorName: "Championship Navy / Gold",
+                accentHex: "#0ea5e9",
+                bodyStyle: "formula",
+                material: "Diecast Alloy & Aero Resin",
+                openingParts: "Halo Cockpit Detail, Slick Pirelli P-Zero Tires",
+                dimensions: "31.0 cm × 11.2 cm × 6.2 cm",
+                stock: "In Stock",
+                description: "Ground-effect Formula 1 championship challenger featuring front/rear DRS wings, pit-wall livery, and driver helmet."
+            },
+            {
+                id: 7,
+                name: "1969 Ford Mustang Boss 429 Classic",
+                brand: "Maisto",
+                scale: "1:24",
+                categories: ["1:24", "Formula & Classic"],
+                limited: false,
+                price: 2199,
+                colorName: "Grabber Lime / Black Stripes",
+                accentHex: "#eab308",
+                bodyStyle: "classic",
+                material: "Diecast Metal Body",
+                openingParts: "Doors & Supercharged V8 Hood",
+                dimensions: "19.6 cm × 8.2 cm × 5.6 cm",
+                stock: "In Stock",
+                description: "Classic American muscle icon with NASCAR-homologation 429 V8 engine bay, hood scoop, and magnum 500 wheels."
+            },
+            {
+                id: 8,
+                name: "Honda Civic Type R (FL5) JDM Spec",
+                brand: "Mini GT",
+                scale: "1:64",
+                categories: ["1:64", "JDM"],
+                limited: true,
+                price: 1599,
+                colorName: "Championship White",
+                accentHex: "#e4e4e7",
+                bodyStyle: "jdm",
+                material: "Diecast Zinc Alloy",
+                openingParts: "Sealed Collector Spec (Triple Center Exhaust)",
+                dimensions: "7.3 cm × 3.0 cm × 2.2 cm",
+                stock: "In Stock (3 units left)",
+                description: "Widebody JDM hot hatch finished in Championship White with red Type R badges, rear wing, and forged black wheels."
+            },
+            {
+                id: 9,
+                name: "1991 McLaren MP4/6 V12 Formula",
+                brand: "Minichamps",
+                scale: "1:18",
+                categories: ["1:18", "Formula & Classic"],
+                limited: true,
+                price: 15499,
+                colorName: "Marlboro Red / White",
+                accentHex: "#ef4444",
+                bodyStyle: "formula",
+                material: "Diecast Metal & Carbon Trim",
+                openingParts: "Removable Engine Cowling, Steerable Front Wheels",
+                dimensions: "26.5 cm × 10.5 cm × 5.8 cm",
+                stock: "In Stock",
+                description: "Historic V12 Formula 1 single-seater celebrating open-wheel heritage with exposed suspension wishbones and slicks."
+            },
+            {
+                id: 10,
+                name: "Mazda RX-7 FD3S Spirit R Type A",
+                brand: "Mini GT",
+                scale: "1:64",
+                categories: ["1:64", "JDM"],
+                limited: false,
+                price: 1499,
+                colorName: "Titanium Grey Metallic",
+                accentHex: "#a1a1aa",
+                bodyStyle: "jdm",
+                material: "Diecast Metal with Rubber Tires",
+                openingParts: "Sealed Collector Spec (Recaro Bucket Detail)",
+                dimensions: "7.1 cm × 2.9 cm × 2.0 cm",
+                stock: "In Stock",
+                description: "Final-edition rotary JDM legend featuring bronze BBS wheels, red brake calipers, and twin-turbo 13B-REW styling."
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let state = {
+            cart: JSON.parse(localStorage.getItem('apex_cart')) || [],
+            wishlist: JSON.parse(localStorage.getItem('apex_wishlist')) || [],
+            scaleFilter: 'All',
+            searchQuery: '',
+            sortBy: 'featured',
+            showWishlistOnly: false,
+            promoApplied: false
+        };
+
+        // Format number to Indian Rupee (₹18,499)
+        function formatINR(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+
+        // ==========================================
+        // 3. SVG CAR SILHOUETTE GENERATOR
+        // ==========================================
+        function getCarSVG(style, color) {
+            // Open-wheel Formula 1 single-seater silhouette
+            if (style === 'formula') {
+                return `
+                    <svg viewBox="0 0 300 120" class="w-4/5 h-auto drop-shadow-[0_12px_16px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300">
+                        <!-- Rear Wing -->
+                        <rect x="20" y="46" width="24" height="5" rx="1.5" fill="${color}"/>
+                        <rect x="24" y="56" width="20" height="4" rx="1" fill="#27272a"/>
+                        <path d="M26 51 L38 51 L42 78 L28 78 Z" fill="#18181b"/>
+                        <!-- Monocoque Nose & Body -->
+                        <path d="M36 78 L95 66 L165 64 L276 78 L276 85 L185 82 L95 84 L36 84 Z" fill="${color}"/>
+                        <!-- Halo & Cockpit -->
+                        <path d="M142 64 Q162 52 184 64" fill="none" stroke="#3f3f46" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="164" cy="60" r="6" fill="#eab308"/>
+                        <!-- Front Wing -->
+                        <path d="M245 86 L284 86 L280 92 L248 92 Z" fill="${color}"/>
+                        <!-- Wide Slick Wheels -->
+                        <circle cx="68" cy="88" r="19" fill="#111113" stroke="#3f3f46" stroke-width="3"/>
+                        <circle cx="68" cy="88" r="9" fill="#27272a"/>
+                        <circle cx="232" cy="88" r="17" fill="#111113" stroke="#3f3f46" stroke-width="3"/>
+                        <circle cx="232" cy="88" r="8" fill="#27272a"/>
+                        <ellipse cx="155" cy="110" rx="125" ry="4.5" fill="#000000" opacity="0.75"/>
+                    </svg>
+                `;
+            }
+
+            // Generates clean, custom vector diecast car art tailored to body style
+            const wing = (style === 'gt3' || style === 'hypercar') 
+                ? `<path d="M28 54 L42 54 L46 68 L34 68 Z" fill="#18181b"/><rect x="22" y="49" width="28" height="4.5" rx="1.5" fill="${color}"/>`
+                : (style === 'jdm' ? `<path d="M32 58 L44 58 L46 68 L36 68 Z" fill="${color}"/>` : '');
+
+            const cabin = style === 'classic'
+                ? `<path d="M92 46 Q132 42 172 48 L206 66 L82 66 Z" fill="#09090b" opacity="0.88"/>`
+                : `<path d="M100 48 Q135 40 180 48 L222 66 L92 66 Z" fill="#09090b" opacity="0.88"/>`;
+
+            return `
+                <svg viewBox="0 0 300 120" class="w-4/5 h-auto drop-shadow-[0_12px_16px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-300">
+                    ${wing}
+                    <!-- Main Diecast Body -->
+                    <path d="M28 84 Q30 68 52 66 L96 45 Q135 37 185 46 L242 65 Q278 68 284 82 L284 92 L252 94 A24 24 0 0 0 206 94 L102 94 A24 24 0 0 0 56 94 L26 90 Z" fill="${color}"/>
+                    <!-- Metallic Highlight Reflection -->
+                    <path d="M60 66 L236 66" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round"/>
+                    ${cabin}
+                    <!-- Headlight -->
+                    <path d="M256 71 L276 75 L266 80 Z" fill="#fef9c3"/>
+                    <!-- Taillight -->
+                    <rect x="27" y="71" width="6" height="4" rx="1" fill="#ef4444"/>
+                    <!-- Rear & Front Alloy Wheels -->
+                    <circle cx="79" cy="92" r="18" fill="#111113" stroke="#3f3f46" stroke-width="3"/>
+                    <circle cx="79" cy="92" r="9" fill="#27272a" stroke="${color}" stroke-width="1.5"/>
+                    <circle cx="229" cy="92" r="18" fill="#111113" stroke="#3f3f46" stroke-width="3"/>
+                    <circle cx="229" cy="92" r="9" fill="#27272a" stroke="${color}" stroke-width="1.5"/>
+                    <!-- Floor Shadow -->
+                    <ellipse cx="155" cy="112" rx="125" ry="4.5" fill="#000000" opacity="0.75"/>
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // 4. RENDER PRODUCTS & FILTERS
+        // ==========================================
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultCount = document.getElementById('resultCount');
+            const catalogTitle = document.getElementById('catalogTitle');
+            const subtitle = document.getElementById('activeFilterSubtitle');
+
+            let filtered = PRODUCTS.filter(p => {
+                // Wishlist filter
+                if (state.showWishlistOnly && !state.wishlist.includes(p.id)) return false;
+
+                // Category / Scale filter (All, 1:18, 1:64, JDM, Formula & Classic)
+                if (state.scaleFilter !== 'All') {
+                    const matchesScale = p.scale === state.scaleFilter;
+                    const matchesCategory = Array.isArray(p.categories) && p.categories.includes(state.scaleFilter);
+                    if (!matchesScale && !matchesCategory) return false;
+                }
+
+                // Search query filter
+                if (state.searchQuery.trim() !== '') {
+                    const q = state.searchQuery.toLowerCase();
+                    const matchName = p.name.toLowerCase().includes(q);
+                    const matchBrand = p.brand.toLowerCase().includes(q);
+                    const matchScale = p.scale.toLowerCase().includes(q);
+                    const matchColor = p.colorName.toLowerCase().includes(q);
+                    const matchCat = Array.isArray(p.categories) && p.categories.some(c => c.toLowerCase().includes(q));
+                    if (!matchName && !matchBrand && !matchScale && !matchColor && !matchCat) return false;
+                }
+
+                return true;
+            });
+
+            // Sorting
+            if (state.sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.sortBy === 'scale') {
+                filtered.sort((a, b) => parseInt(a.scale.split(':')[1]) - parseInt(b.scale.split(':')[1]));
+            }
+
+            // Update Headers
+            catalogTitle.textContent = state.showWishlistOnly ? "Your Saved Wishlist" : "Showroom Inventory";
+            resultCount.textContent = `${filtered.length} model${filtered.length === 1 ? '' : 's'}`;
+            subtitle.textContent = state.showWishlistOnly 
+                ? "Models bookmarked in your collector wishlist" 
+                : `Filter: ${state.scaleFilter} ${state.searchQuery ? `• Search: "${state.searchQuery}"` : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map(car => {
+                    const isWishlisted = state.wishlist.includes(car.id);
+                    return `
+                        <article class="group bg-carbon-900 border border-white/10 hover:border-racing-red/50 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                            <!-- Card Top Visual Showcase -->
+                            <div class="relative h-48 bg-gradient-to-b from-carbon-800 to-carbon-950 p-4 flex items-center justify-center overflow-hidden border-b border-white/5">
+                                <!-- Scale & Limited Badges -->
+                                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
+                                    <span class="px-2 py-0.5 rounded-md bg-carbon-950/90 border border-white/10 text-[11px] font-mono font-bold text-white">
+                                        ${car.scale}
+                                    </span>
+                                    ${car.limited ? `<span class="px-2 py-0.5 rounded-md bg-racing-amber/20 border border-racing-amber/40 text-[10px] font-bold uppercase text-racing-amber">Limited</span>` : ''}
+                                </div>
+
+                                <!-- Wishlist Heart Button -->
+                                <button 
+                                    onclick="toggleWishlist(${car.id})" 
+                                    aria-label="Save to Wishlist"
+                                    class="absolute top-3 right-3 z-10 p-2 rounded-xl bg-carbon-950/80 hover:bg-carbon-800 border border-white/10 transition-colors"
+                                >
+                                    <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-racing-red text-racing-red' : 'text-zinc-400'}"></i>
+                                </button>
+
+                                <!-- Diecast Car SVG Artwork -->
+                                <div onclick="openQuickView(${car.id})" class="w-full h-full flex items-center justify-center cursor-pointer">
+                                    ${getCarSVG(car.bodyStyle, car.accentHex)}
+                                </div>
+
+                                <!-- Quick View Hover Pill -->
+                                <button 
+                                    onclick="openQuickView(${car.id})" 
+                                    class="absolute bottom-2.5 right-2.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-lg bg-carbon-800/95 hover:bg-white hover:text-carbon-950 text-zinc-200 border border-white/10 text-[11px] font-semibold flex items-center gap-1"
+                                >
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Quick View
+                                </button>
+                            </div>
+
+                            <!-- Card Details -->
+                            <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">
+                                        <span>${car.brand}</span>
+                                        <span class="flex items-center gap-1">
+                                            <span class="w-2 h-2 rounded-full" style="background-color: ${car.accentHex}"></span>
+                                            ${car.colorName.split('/')[0]}
+                                        </span>
+                                    </div>
+                                    <h3 onclick="openQuickView(${car.id})" class="font-display font-bold text-lg text-white group-hover:text-racing-red transition-colors cursor-pointer leading-snug">
+                                        ${car.name}
+                                    </h3>
+                                </div>
+
+                                <div class="pt-3 border-t border-white/5 flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] text-zinc-500 block">Collector Price</span>
+                                        <span class="font-display font-bold text-xl text-white">${formatINR(car.price)}</span>
+                                    </div>
+                                    <button 
+                                        onclick="addToCart(${car.id})" 
+                                        class="px-3.5 py-2.5 rounded-xl bg-racing-red hover:bg-racing-crimson active:scale-95 text-white text-xs font-semibold transition-all flex items-center gap-1.5 shadow-md shadow-racing-red/20"
+                                    >
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function setScaleFilter(scale) {
+            state.scaleFilter = scale;
+            state.showWishlistOnly = false;
+            updateWishlistNavUI();
+
+            document.querySelectorAll('.scale-pill').forEach(btn => {
+                if (btn.dataset.scale === scale) {
+                    btn.className = "scale-pill active px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-white text-carbon-950";
+                } else {
+                    const isFormulaClassic = btn.dataset.scale === 'Formula & Classic';
+                    btn.className = `scale-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${isFormulaClassic ? 'bg-racing-amber/10 text-racing-amber border-racing-amber/30 flex items-center gap-1 hover:bg-racing-amber/20' : 'bg-carbon-800 text-zinc-300 border-white/5 hover:bg-carbon-700'} border`;
+                }
+            });
+
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            // Keep mobile & desktop inputs synced
+            document.getElementById('searchInputDesktop').value = val;
+            document.getElementById('searchInputMobile').value = val;
+            renderProducts();
+        }
+
+        function handleSort(val) {
+            state.sortBy = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.scaleFilter = 'All';
+            state.searchQuery = '';
+            state.sortBy = 'featured';
+            state.showWishlistOnly = false;
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            document.getElementById('sortSelect').value = 'featured';
+            setScaleFilter('All');
+        }
+
+        // ==========================================
+        // 5. WISHLIST LOGIC
+        // ==========================================
+        function toggleWishlist(id) {
+            const idx = state.wishlist.indexOf(id);
+            if (idx === -1) {
+                state.wishlist.push(id);
+                showToast("Saved to your Collector Wishlist ❤️");
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast("Removed from Wishlist");
+            }
+            localStorage.setItem('apex_wishlist', JSON.stringify(state.wishlist));
+            updateWishlistNavUI();
+            renderProducts();
+        }
+
+        function toggleWishlistFilter() {
+            state.showWishlistOnly = !state.showWishlistOnly;
+            updateWishlistNavUI();
+            renderProducts();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateWishlistNavUI() {
+            const badge = document.getElementById('wishlistBadge');
+            const btn = document.getElementById('wishlistNavBtn');
+            const icon = document.getElementById('wishlistNavIcon');
+
+            if (state.wishlist.length > 0) {
+                badge.textContent = state.wishlist.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (state.showWishlistOnly) {
+                btn.classList.add('border-racing-amber', 'bg-racing-amber/10');
+                icon.classList.add('fill-racing-amber', 'text-racing-amber');
+            } else {
+                btn.classList.remove('border-racing-amber', 'bg-racing-amber/10');
+                icon.classList.remove('fill-racing-amber', 'text-racing-amber');
+            }
+        }
+
+        // ==========================================
+        // 6. QUICK VIEW MODAL
+        // ==========================================
+        function openQuickView(id) {
+            const car = PRODUCTS.find(p => p.id === id);
+            if (!car) return;
+
+            const modal = document.getElementById('quickViewModal');
+            const content = document.getElementById('quickViewContent');
+
+            content.innerHTML = `
+                <div class="bg-gradient-to-br from-carbon-800 to-carbon-950 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-white/10">
+                    <div class="w-full flex justify-between items-center mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-carbon-900 border border-white/10 text-xs font-mono font-bold text-white">${car.scale} SCALE</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-racing-amber">${car.brand}</span>
+                    </div>
+                    <div class="w-full py-6 flex items-center justify-center">
+                        ${getCarSVG(car.bodyStyle, car.accentHex)}
+                    </div>
+                    <span class="text-xs text-emerald-400 font-medium flex items-center gap-1.5 mt-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> ${car.stock}
+                    </span>
+                </div>
+
+                <div class="p-6 flex flex-col justify-between space-y-5">
+                    <div>
+                        ${car.limited ? `<span class="inline-block px-2 py-0.5 rounded bg-racing-amber/15 text-racing-amber text-[10px] font-bold uppercase mb-2">Numbered Limited Edition</span>` : ''}
+                        <h3 class="font-display font-bold text-2xl text-white leading-tight">${car.name}</h3>
+                        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${car.description}</p>
+
+                        <!-- Spec Table -->
+                        <div class="mt-4 space-y-2 text-xs border-t border-white/10 pt-4">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-zinc-500">Finish / Paint:</span>
+                                <span class="text-zinc-200 font-medium text-right">${car.colorName}</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-zinc-500">Material:</span>
+                                <span class="text-zinc-200 font-medium text-right">${car.material}</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-zinc-500">Opening Parts:</span>
+                                <span class="text-zinc-200 font-medium text-right">${car.openingParts}</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-zinc-500">Dimensions:</span>
+                                <span class="text-zinc-200 font-mono text-right">${car.dimensions}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-zinc-400 block">Price (Incl. GST)</span>
+                            <span class="font-display font-bold text-2xl text-racing-amber">${formatINR(car.price)}</span>
+                        </div>
+                        <button 
+                            onclick="addToCart(${car.id}); closeQuickView();" 
+                            class="px-5 py-3 rounded-xl bg-racing-red hover:bg-racing-crimson text-white font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg shadow-racing-red/25"
+                        >
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Add to Garage</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 7. SHOPPING CART & PROMO CODE LOGIC
+        // ==========================================
+        function addToCart(id) {
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id, qty: 1 });
+            }
+            saveAndRenderCart();
+            const car = PRODUCTS.find(p => p.id === id);
+            showToast(`Added ${car.name} to Garage!`);
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = state.cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            saveAndRenderCart();
+        }
+
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(item => item.id !== id);
+            saveAndRenderCart();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promoInput').value.trim().toUpperCase();
+            const feedback = document.getElementById('promoFeedback');
+            feedback.classList.remove('hidden', 'text-emerald-400', 'text-racing-red');
+
+            if (input === 'COLLECTOR10') {
+                state.promoApplied = true;
+                feedback.textContent = "✓ Code COLLECTOR10 applied! 10% Collector Discount unlocked.";
+                feedback.classList.add('text-emerald-400');
+            } else {
+                state.promoApplied = false;
+                feedback.textContent = "Invalid code. Hint: Use COLLECTOR10 for 10% off.";
+                feedback.classList.add('text-racing-red');
+            }
+            saveAndRenderCart();
+        }
+
+        function calculateTotals() {
+            let subtotal = 0;
+            state.cart.forEach(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                if (product) subtotal += product.price * item.qty;
+            });
+
+            const discount = state.promoApplied ? Math.round(subtotal * 0.10) : 0;
+            const afterDiscount = subtotal - discount;
+            // Free shipping above ₹4,999
+            const shipping = subtotal === 0 ? 0 : (afterDiscount >= 4999 ? 0 : 199);
+            const gstIncluded = Math.round(afterDiscount - (afterDiscount / 1.18));
+            const total = afterDiscount + shipping;
+
+            return { subtotal, discount, shipping, gstIncluded, total };
+        }
+
+        function saveAndRenderCart() {
+            localStorage.setItem('apex_cart', JSON.stringify(state.cart));
+
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-carbon-800 flex items-center justify-center text-zinc-500 mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-white">Your Garage is Empty</h4>
+                        <p class="text-xs text-zinc-400 max-w-xs mt-1 mb-5">Explore 1:18, 1:24, and 1:64 collector scale models to start building your lineup.</p>
+                        <button onclick="toggleCartDrawer(false)" class="px-5 py-2.5 rounded-xl bg-racing-red text-white text-xs font-semibold">
+                            Browse Models
+                        </button>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = state.cart.map(item => {
+                    const car = PRODUCTS.find(p => p.id === item.id);
+                    if (!car) return '';
+                    return `
+                        <div class="flex gap-3.5 bg-carbon-800/70 border border-white/10 rounded-xl p-3">
+                            <div class="w-20 h-16 rounded-lg bg-carbon-950 flex items-center justify-center shrink-0 p-1">
+                                ${getCarSVG(car.bodyStyle, car.accentHex)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-semibold text-xs text-white truncate">${car.name}</h4>
+                                    <button onclick="removeFromCart(${car.id})" class="text-zinc-500 hover:text-racing-red">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <span class="text-[11px] text-zinc-400 block mt-0.5">${car.brand} • ${car.scale}</span>
+                                <div class="flex items-center justify-between mt-2.5">
+                                    <span class="font-display font-bold text-sm text-racing-amber">${formatINR(car.price * item.qty)}</span>
+                                    <div class="flex items-center gap-2 bg-carbon-950 border border-white/10 rounded-lg px-1.5 py-0.5">
+                                        <button onclick="updateCartQty(${car.id}, -1)" class="w-5 h-5 flex items-center justify-center text-zinc-400 hover:text-white">-</button>
+                                        <span class="text-xs font-bold text-white px-1">${item.qty}</span>
+                                        <button onclick="updateCartQty(${car.id}, 1)" class="w-5 h-5 flex items-center justify-center text-zinc-400 hover:text-white">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const totals = calculateTotals();
+                document.getElementById('cartSubtotal').textContent = formatINR(totals.subtotal);
+                document.getElementById('cartGst').textContent = formatINR(totals.gstIncluded);
+                document.getElementById('cartShipping').textContent = totals.shipping === 0 ? 'FREE' : formatINR(totals.shipping);
+                document.getElementById('cartTotal').textContent = formatINR(totals.total);
+
+                const discountRow = document.getElementById('discountRow');
+                if (state.promoApplied && totals.discount > 0) {
+                    discountRow.classList.remove('hidden');
+                    discountRow.classList.add('flex');
+                    document.getElementById('cartDiscount').textContent = `-${formatINR(totals.discount)}`;
+                } else {
+                    discountRow.classList.add('hidden');
+                    discountRow.classList.remove('flex');
+                }
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // ==========================================
+        // 8. CHECKOUT & ORDER CONFIRMATION
+        // ==========================================
+        function openCheckoutModal() {
+            toggleCartDrawer(false);
+            const totals = calculateTotals();
+            document.getElementById('checkoutModalTotal').textContent = formatINR(totals.total);
+            document.getElementById('checkoutFormView').classList.remove('hidden');
+            document.getElementById('orderSuccessView').classList.add('hidden');
+
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const randomOrderNum = Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('generatedOrderId').textContent = `#APX-${randomOrderNum}`;
+            document.getElementById('confirmCustomerName').textContent = name;
+
+            document.getElementById('checkoutFormView').classList.add('hidden');
+            document.getElementById('orderSuccessView').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function finishOrderAndReset() {
+            state.cart = [];
+            state.promoApplied = false;
+            document.getElementById('promoInput').value = '';
+            document.getElementById('promoFeedback').classList.add('hidden');
+            saveAndRenderCart();
+            closeCheckoutModal();
+        }
+
+        // ==========================================
+        // 9. TOAST NOTIFICATION & INIT
+        // ==========================================
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeQuickView();
+                closeCheckoutModal();
+                toggleCartDrawer(false);
+            }
+        });
+
+        // Initial App Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            updateWishlistNavUI();
+            renderProducts();
+            saveAndRenderCart();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
