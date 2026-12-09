@@ -3,7 +3,7 @@
 A responsive, single-page e-commerce web application built for diecast scale model collectors (`1:18`, `1:64`, JDM, Formula & Classic editions).
 
 ## Live Demo
-👉 [View Live Website](https://raymond070.github.io/apex-diecast-store/)
+👉 [View Live Website](https://raymond070.github.io/apex_diecast/)
 
 ## Key Features
 - **Catalog & Dynamic Filtering:** Filter models by scale (`1:18`, `1:64`), category (`JDM`, `Formula & Classic`), price sorting, and real-time search.
